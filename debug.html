@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>调试页面</title>
+</head>
+<body>
+    <h1>感统测试调试</h1>
+    <button id="testDataBtn">测试数据加载</button>
+    <button id="testEventBtn">测试事件监听</button>
+    <div id="output"></div>
+
+    <script src="data.js"></script>
+    <script>
+        console.log('调试页面加载');
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM加载完成');
+            
+            const output = document.getElementById('output');
+            
+            // 测试数据加载
+            document.getElementById('testDataBtn').addEventListener('click', () => {
+                console.log('测试数据加载按钮被点击');
+                
+                if (typeof SENSORY_TEST_DATA !== 'undefined') {
+                    console.log('SENSORY_TEST_DATA 已定义');
+                    const validQuestions = SENSORY_TEST_DATA.Caregiver.filter(q => q.題號 && q.題號.trim() !== '');
+                    output.innerHTML = `
+                        <h3>✅ 数据加载成功</h3>
+                        <p>有效题目数量: ${validQuestions.length}</p>
+                        <p>第一题: ${validQuestions[0]['__EMPTY']}</p>
+                        <p>最后一题: ${validQuestions[validQuestions.length-1]['__EMPTY']}</p>
+                    `;
+                } else {
+                    output.innerHTML = '<h3>❌ SENSORY_TEST_DATA 未定义</h3>';
+                }
+            });
+            
+            // 测试事件监听
+            document.getElementById('testEventBtn').addEventListener('click', () => {
+                console.log('测试事件监听按钮被点击');
+                output.innerHTML = '<h3>✅ 事件监听正常工作</h3>';
+            });
+        });
+    </script>
+</body>
+</html>

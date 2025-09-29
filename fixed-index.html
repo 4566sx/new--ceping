@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童感觉统合能力测评工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="test-header">
+            <h1 id="testTitle">儿童感觉统合能力测评</h1>
+            <p id="testDescription">本测评工具用于评估儿童在不同感觉处理方面的表现</p>
+            <div class="test-info">
+                <span id="progressDisplay">进度: 0/86</span>
+            </div>
+        </header>
+
+        <main class="test-content">
+            <div id="startScreen" class="screen active">
+                <div class="start-info">
+                    <h2>测评说明</h2>
+                    <div class="instructions">
+                        <p><strong>本测评适用于：</strong>3-14岁儿童的照护者填写</p>
+                        <p><strong>测评内容：</strong>包含86个项目，涵盖听觉、视觉、触觉、动作、身体姿势、口腔感觉等多个感觉处理维度</p>
+                        <p><strong>填写方式：</strong></p>
+                        <ul>
+                            <li>请根据孩子在日常生活中的实际表现进行评分</li>
+                            <li>每题选择最符合孩子情况的选项</li>
+                            <li>1分 = 从不如此，2分 = 很少如此，3分 = 偶尔如此，4分 = 经常如此，5分 = 总是如此</li>
+                            <li>请诚实填写，这将有助于更准确地了解孩子的感觉统合能力</li>
+                        </ul>
+                        <p><strong>注意：</strong>本测评仅供参考，如有疑虑请咨询专业医师</p>
+                    </div>
+                    <button id="startBtn" class="btn btn-primary">开始测评</button>
+                </div>
+            </div>
+
+            <div id="testScreen" class="screen">
+                <div class="question-container">
+                    <div class="question-header">
+                        <span id="questionNumber">题目 1/86</span>
+                        <span id="questionCategory" class="question-category">听觉处理</span>
+                    </div>
+                    <div class="question-content">
+                        <h3 id="questionTextEn">English question text...</h3>
+                        <p id="questionTextCn">中文题目...</p>
+                    </div>
+                    <div id="optionsContainer" class="options-container">
+                        <div class="rating-scale">
+                            <label class="rating-option">
+                                <input type="radio" name="answer" value="1">
+                                <span class="rating-label">1 - 从不如此</span>
+                            </label>
+                            <label class="rating-option">
+                                <input type="radio" name="answer" value="2">
+                                <span class="rating-label">2 - 很少如此</span>
+                            </label>
+                            <label class="rating-option">
+                                <input type="radio" name="answer" value="3">
+                                <span class="rating-label">3 - 偶尔如此</span>
+                            </label>
+                            <label class="rating-option">
+                                <input type="radio" name="answer" value="4">
+                                <span class="rating-label">4 - 经常如此</span>
+                            </label>
+                            <label class="rating-option">
+                                <input type="radio" name="answer" value="5">
+                                <span class="rating-label">5 - 总是如此</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="question-nav">
+                        <button id="prevBtn" class="btn btn-secondary">上一题</button>
+                        <button id="nextBtn" class="btn btn-primary">下一题</button>
+                        <button id="submitBtn" class="btn btn-success" style="display: none;">完成测评</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resultScreen" class="screen">
+                <div class="result-container">
+                    <h2>感觉统合能力测评结果</h2>
+                    
+                    <div class="result-summary">
+                        <h3>感觉处理模式分析</h3>
+                        <div id="patternResults" class="pattern-results">
+                            <!-- 四个象限的结果 -->
+                        </div>
+                    </div>
+
+                    <div class="result-details">
+                        <h3>各感觉系统详细分析</h3>
+                        <div id="systemResults" class="system-results">
+                            <!-- 各感觉系统的详细结果 -->
+                        </div>
+                    </div>
+
+                    <div class="recommendations">
+                        <h3>建议与指导</h3>
+                        <div id="recommendationText" class="recommendation-text">
+                            <!-- 根据结果生成的建议 -->
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <button id="printBtn" class="btn btn-secondary">打印报告</button>
+                        <button id="restartBtn" class="btn btn-primary">重新测评</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="reviewScreen" class="screen">
+                <div class="review-container">
+                    <h2>答案解析</h2>
+                    <div id="reviewContent">
+                        <!-- 解析内容将通过JavaScript生成 -->
+                    </div>
+                    <button id="backToResultBtn" class="btn btn-secondary">返回结果</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 等待页面完全加载后再初始化
+        window.addEventListener('load', function() {
+            console.log('页面完全加载，开始初始化');
+            
+            // 检查数据是否加载
+            if (typeof SENSORY_TEST_DATA === 'undefined') {
+                console.error('SENSORY_TEST_DATA 未定义');
+                alert('数据加载失败，请刷新页面重试');
+                return;
+            }
+            
+            console.log('数据已加载，题目数量:', SENSORY_TEST_DATA.Caregiver.filter(q => q.題號).length);
+            
+            // 初始化测试
+            try {
+                new SensoryProcessingTest();
+            } catch (error) {
+                console.error('初始化失败:', error);
+                alert('初始化失败: ' + error.message);
+            }
+        });
+    </script>
+    <script src="complete-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

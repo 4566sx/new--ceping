@@ -1,0 +1,49 @@
+{
+  "testInfo": {
+    "title": "在线测试",
+    "description": "这是一个示例测试，你可以修改题目和选项",
+    "timeLimit": 30,
+    "passingScore": 60
+  },
+  "questions": [
+    {
+      "id": 1,
+      "type": "single",
+      "question": "JavaScript中哪个关键字用于声明变量？",
+      "options": [
+        "var",
+        "let", 
+        "const",
+        "以上都是"
+      ],
+      "correctAnswer": 3,
+      "explanation": "var、let、const都可以用来声明变量，但有不同的作用域和特性"
+    },
+    {
+      "id": 2,
+      "type": "single", 
+      "question": "HTML的全称是什么？",
+      "options": [
+        "Hyper Text Markup Language",
+        "High Tech Modern Language",
+        "Home Tool Markup Language",
+        "Hyperlink and Text Markup Language"
+      ],
+      "correctAnswer": 0,
+      "explanation": "HTML是HyperText Markup Language的缩写"
+    },
+    {
+      "id": 3,
+      "type": "multiple",
+      "question": "以下哪些是CSS的选择器？（多选）",
+      "options": [
+        "类选择器",
+        "ID选择器",
+        "标签选择器", 
+        "属性选择器"
+      ],
+      "correctAnswers": [0, 1, 2, 3],
+      "explanation": "这些都是CSS的基本选择器类型"
+    }
+  ]
+}

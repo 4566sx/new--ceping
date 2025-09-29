@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>点击测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .btn { padding: 15px 30px; font-size: 16px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .btn:hover { background: #0056b3; }
+        .output { margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>点击事件测试</h1>
+    <button id="startBtn" class="btn">开始测评</button>
+    <div id="output" class="output">等待点击...</div>
+
+    <script>
+        console.log('脚本开始执行');
+        
+        // 立即尝试绑定事件
+        const startBtn = document.getElementById('startBtn');
+        const output = document.getElementById('output');
+        
+        if (startBtn) {
+            console.log('找到按钮，绑定事件');
+            startBtn.addEventListener('click', function() {
+                console.log('按钮被点击！');
+                output.innerHTML = '✅ 按钮点击成功！时间: ' + new Date().toLocaleTimeString();
+            });
+        } else {
+            console.error('找不到按钮');
+            output.innerHTML = '❌ 找不到按钮';
+        }
+        
+        // DOM加载完成后再次尝试
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM加载完成');
+            const btn2 = document.getElementById('startBtn');
+            if (btn2) {
+                console.log('DOM加载后找到按钮');
+            } else {
+                console.error('DOM加载后仍找不到按钮');
+            }
+        });
+    </script>
+</body>
+</html>

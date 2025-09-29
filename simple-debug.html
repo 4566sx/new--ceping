@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简单调试</title>
+</head>
+<body>
+    <h1>简单调试测试</h1>
+    <button id="startBtn">开始测评</button>
+    <div id="output"></div>
+
+    <script>
+        console.log('页面加载开始');
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM加载完成');
+            
+            const startBtn = document.getElementById('startBtn');
+            const output = document.getElementById('output');
+            
+            if (startBtn) {
+                console.log('找到开始按钮');
+                startBtn.addEventListener('click', () => {
+                    console.log('按钮被点击了！');
+                    output.innerHTML = '<p>✅ 按钮点击事件正常工作！</p>';
+                });
+            } else {
+                console.error('找不到开始按钮');
+            }
+        });
+    </script>
+</body>
+</html>

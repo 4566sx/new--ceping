@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简单测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        button { padding: 10px 20px; margin: 10px; font-size: 16px; }
+        .result { margin: 20px 0; padding: 10px; background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>感统测试工具 - 简单测试</h1>
+    
+    <button onclick="testDataLoad()">测试数据加载</button>
+    <button onclick="testBasicFunction()">测试基本功能</button>
+    
+    <div id="result" class="result">
+        点击按钮开始测试...
+    </div>
+
+    <script>
+        async function testDataLoad() {
+            const result = document.getElementById('result');
+            result.innerHTML = '正在测试数据加载...';
+            
+            try {
+                const response = await fetch('./数据.json');
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                const validQuestions = data.Caregiver.filter(q => q.題號 && q.題號.trim() !== '');
+                
+                result.innerHTML = `
+                    <h3>✅ 数据加载成功！</h3>
+                    <p>有效题目数量: ${validQuestions.length}</p>
+                    <p>第一题: ${validQuestions[0]['__EMPTY']}</p>
+                `;
+            } catch (error) {
+                result.innerHTML = `
+                    <h3>❌ 数据加载失败</h3>
+                    <p>错误: ${error.message}</p>
+                    <p>请确保在HTTP服务器环境下运行此页面</p>
+                `;
+            }
+        }
+        
+        function testBasicFunction() {
+            const result = document.getElementById('result');
+            result.innerHTML = `
+                <h3>✅ JavaScript基本功能正常</h3>
+                <p>当前时间: ${new Date().toLocaleString()}</p>
+                <p>浏览器: ${navigator.userAgent}</p>
+            `;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面</title>
+</head>
+<body>
+    <h1>JavaScript测试</h1>
+    <button id="testBtn">测试按钮</button>
+    <div id="output"></div>
+
+    <script>
+        console.log('JavaScript已加载');
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM已加载');
+            
+            const testBtn = document.getElementById('testBtn');
+            const output = document.getElementById('output');
+            
+            testBtn.addEventListener('click', async () => {
+                console.log('按钮被点击');
+                output.innerHTML = '正在加载数据...';
+                
+                try {
+                    const response = await fetch('数据.json');
+                    const data = await response.json();
+                    console.log('数据加载成功:', data);
+                    
+                    const validQuestions = data.Caregiver.filter(q => q.題號 && q.題號.trim() !== '');
+                    output.innerHTML = `数据加载成功！有效题目数量: ${validQuestions.length}`;
+                } catch (error) {
+                    console.error('错误:', error);
+                    output.innerHTML = '数据加载失败: ' + error.message;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
